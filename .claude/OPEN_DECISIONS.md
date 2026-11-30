@@ -21,6 +21,20 @@ This file deliberately separates finalized decisions from items still requiring 
 15. When a new IP is reported, current policy is to create a new machine record; preserve the old record and its historical data. Do not silently change the old primary key or migrate history.
 16. A separate agent_id may exist for agent installation authentication/lifecycle, but it is not machine identity.
 
+### Approved 2026-11-30 (release 1)
+
+17. **Decision A (partial):** one organization, one network; a globally unique IP primary key is accepted. Revisit if sites with overlapping private ranges are added.
+18. **Decision B (partial):** the agent reports one primary IPv4 chosen from the default-route interface. Loopback, link-local, VPN, virtual and container interfaces are skipped. IPv6 is deferred.
+19. **Decision C (partial):** a new reported IP creates a new machine row; the old row and its history are kept, never merged or re-keyed. Each IP claim is audited (agent_id, old IP, new IP, time). A different agent claiming an IP held by an active agent is rejected and flagged for admin review. Offline marking after missed heartbeats (proposed 3 x 15 s) is decided in Phase 2.
+20. **Decision D (partial):** admins authenticate through Supabase Auth; machines register through one-time, expiring enrollment tokens (hash stored only); no multi-tenancy and no per-user machine ownership in release 1.
+21. Work is split between the two team members by phase (see `CONTRIBUTING.md`); Phase 1 owner is Gokuleshwaran.
+
+22. **Decision E (Phase 1 tables only):** `machines` (ip_address INET PK, hostname, os, status, first_seen_at, last_seen_at), `agents` (agent_id UUID PK, credential_hash, current_ip FK to machines.ip_address, status active/revoked, created_at, revoked_at), `enrollment_tokens` (id, token_hash unique, expires_at, used_at, used_by_agent_id, revoked_at, created_by, created_at), `agent_ip_audit` (id, agent_id, old_ip, new_ip, outcome accepted/rejected_conflict/revoked, needs_review, occurred_at). All foreign keys ON DELETE RESTRICT. RLS enabled on every table with no policies; only the API (service role) accesses them. Tokens and credentials are random 32-byte values stored as SHA-256 hashes. Metric, process, alert and recommendation tables are not decided here.
+23. **Decision F (Phase 1 only):** four calls under `/api/v1`: admin creates enrollment token, admin revokes agent, agent enrolls (token, hostname, OS) and receives agent_id + credential, agent claims IP. Agent credential is sent as `Authorization: Bearer <agent_id>.<secret>`. Errors use `{ "error": { "code", "message" } }`; all enrollment failures return the same generic 401. Exact paths are fixed in the Phase 1 contract and are not final for later phases.
+24. **Admin rule (Decision D detail):** any signed-in Supabase Auth user is an admin in release 1. **Condition:** public sign-up must be disabled (admins are created by invitation or manually), otherwise anyone could register and gain full access. Revisit with roles when multi-user ownership is added.
+
+Still open inside A-D (not decided): reassignment/reinstall/credential-loss recovery, multiple agents per IP, credential rotation, archival policy for old IP rows. Items E-K remain open; Phase 1 needs E (tables) and F (API contracts), to be approved before migrations or routes are written.
+
 ## Open decisions — must discuss and approve
 
 ### A. IP identity scope and collision handling

@@ -1,13 +1,13 @@
 # Phase 1: Identity, enrollment and authentication
 
 **Goal:** admins can sign in, create enrollment tokens, and agents can enroll against an IP-keyed machine registry with auditing.
-**Status:** Stories drafted (awaiting approval)
+**Status:** Stories approved 2026-11-30
 
 ## Decisions this phase depends on
 
-These are **Proposed** defaults. They are not final until you approve them, and then they are recorded in `.claude/OPEN_DECISIONS.md` and `CLAUDE.md`.
+Approved 2026-11-30 and recorded in `.claude/OPEN_DECISIONS.md` (items 17-21) and `CLAUDE.md`. Decisions E (tables) and F (API) were approved for Phase 1 on 2026-11-30 (OPEN_DECISIONS.md items 22-24).
 
-| Item | Proposed |
+| Item | Approved |
 |---|---|
 | A. IP scope | One organization, one network; globally unique IP primary key |
 | B. Reported IP | One primary IPv4 from the default-route interface; loopback, link-local, VPN, virtual and container interfaces skipped; IPv6 deferred |
@@ -20,7 +20,6 @@ Baseline reminder: `machines.ip_address` (INET) is the primary key; there is no 
 
 ### P1-US01: Admin sign-in
 
-**Track:** [BE] [Contract]
 
 As an **Admin**, I want to sign in with my account, so that only authorized people see monitoring data.
 
@@ -31,7 +30,6 @@ Acceptance criteria:
 
 ### P1-US02: Machine registry keyed by IP
 
-**Track:** [BE] [Contract]
 
 As an **Admin**, I want machines stored with their IP address as the unique identity, so that I can select a machine by IP.
 
@@ -43,7 +41,6 @@ Acceptance criteria:
 
 ### P1-US03: Create enrollment token
 
-**Track:** [BE] [Contract]
 
 As an **Admin**, I want to generate a one-time enrollment token with an expiry, so that I control which agents can join.
 
@@ -54,7 +51,6 @@ Acceptance criteria:
 
 ### P1-US04: Agent enrollment
 
-**Track:** [BE] [Contract]
 
 As an **Agent**, I want to exchange a valid enrollment token for a long-lived credential, so that I can authenticate future requests.
 
@@ -65,7 +61,6 @@ Acceptance criteria:
 
 ### P1-US05: Agent claims its IP
 
-**Track:** [BE]
 
 As an **Agent**, I want to register the machine's reported primary IPv4, so that the machine appears in the dashboard.
 
@@ -76,7 +71,6 @@ Acceptance criteria:
 
 ### P1-US06: IP change creates a new machine
 
-**Track:** [BE]
 
 As an **Admin**, I want an IP change to create a separate machine record, so that old history is never silently moved or merged.
 
@@ -87,7 +81,6 @@ Acceptance criteria:
 
 ### P1-US07: IP collision protection
 
-**Track:** [BE]
 
 As an **Admin**, I want conflicting IP claims rejected and flagged, so that one machine cannot hijack another's identity.
 
@@ -97,7 +90,6 @@ Acceptance criteria:
 
 ### P1-US08: Revoke an agent
 
-**Track:** [BE] [Contract]
 
 As an **Admin**, I want to revoke an agent credential, so that a lost or compromised installation can no longer send data.
 

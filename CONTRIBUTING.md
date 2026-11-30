@@ -1,6 +1,15 @@
 # Contributing
 
-Two-person team: one **frontend** owner (`apps/web`) and one **backend** owner (`apps/api`, `apps/agent`, `supabase/`). Project rules live in `CLAUDE.md`; unresolved design decisions live in `.claude/OPEN_DECISIONS.md`. Read both first.
+Two-person team. Work is split **by phase**: one person owns a whole phase end to end (database, API, agent and dashboard as needed), and the other reviews it. Project rules live in `CLAUDE.md`; unresolved design decisions live in `.claude/OPEN_DECISIONS.md`. Read both first.
+
+## Team
+
+| Person | GitHub |
+|---|---|
+| Gokuleshwaran | [@Gokuleshwaran](https://github.com/Gokuleshwaran) |
+| Pragatheesh | [@pragatheeshjp](https://github.com/pragatheeshjp) |
+
+Who owns which phase is recorded in the **Owner** column of `docs/README.md`.
 
 ## Setup
 
@@ -14,38 +23,21 @@ pnpm -r build
 
 Copy each `apps/*/.env.example` to `.env` and fill it in locally. Never commit `.env` files or secrets. Local database commands: `infrastructure/scripts/README.md`.
 
-## Phases and tracks
+## Phase ownership
 
 Work follows the phases in `docs/README.md`. Per phase: stories -> test cases -> implementation -> tests pass -> sign-off -> next phase.
-Every story is tagged with a track:
 
-| Tag | Meaning | Owner |
-|---|---|---|
-| `[BE]` | API, agent, database | Backend |
-| `[FE]` | Dashboard | Frontend |
-| `[Contract]` | Shared types, API contracts, validation schemas | Both |
-| `[Shared]` | Tooling, docs, anything not tied to one side | Both |
+- **Owner:** assigned at the start of each phase by agreement between the two of you and written in `docs/README.md`. The owner writes the stories and test cases, implements, runs the tests, and writes the test report and hand-off note.
+- **Reviewer:** the other person. Approves the stories and test cases, reviews every PR, and co-signs the phase.
+- **Sequential by default:** the next phase starts after the previous phase is signed off and its hand-off note exists. Overlap is allowed only if both agree and the shared interfaces it depends on (API contracts, database schema) have already been approved.
 
-## Branches
+## Branches and pull requests
 
 - `main` is protected: changes arrive only through pull requests that pass CI.
-- Backend: `phase-N/backend-<topic>`. Frontend: `phase-N/frontend-<topic>`. Contract: `phase-N/contract-<topic>`.
+- Branch name: `phase-N/<topic>`, for example `phase-1/enrollment`.
 - Keep branches short-lived. Merge or rebase `main` into your branch before opening a PR.
-
-## Contract first
-
-Each phase starts with a small **contract PR** touching `packages/api-contracts` and/or `packages/shared-types`. Both people review it and it merges before either track builds on it. The frontend builds against mock data typed by the contracts, then switches to the real API once the backend track is merged. Contract changes after that need their own PR with both people reviewing.
-
-## Ownership and review
-
-| Area | Owner | Reviewer |
-|---|---|---|
-| `apps/api`, `apps/agent`, `supabase/migrations` | Backend | Frontend |
-| `apps/web` | Frontend | Backend |
-| `packages/*` | Both | The other person |
-| `docs/`, `CLAUDE.md`, `.claude/OPEN_DECISIONS.md` | Whoever changes them | The other person |
-
-Every PR needs one approval from the other person and a passing CI run.
+- Every PR needs one approval from the other person (enforced by `.github/CODEOWNERS`) and a passing CI run.
+- Changes to shared interfaces (`packages/api-contracts`, `packages/shared-types`, `packages/validation`, database migrations) should be called out in the PR description so the reviewer looks at them closely.
 
 ## Decisions
 
@@ -59,8 +51,8 @@ Schema changes only through `supabase/migrations/` (timestamped file names, one 
 
 A phase is done only when all of these hold:
 
-- [ ] Stories and test plan approved by both people (`docs/user-stories`, `docs/test-plans`)
+- [ ] Stories and test plan approved by owner and reviewer (`docs/user-stories`, `docs/test-plans`)
 - [ ] All phase tests pass and all earlier phases' tests still pass (`pnpm gate`, `pnpm -r build`)
 - [ ] Test report written with exact results (`docs/test-reports/phase-N-report.md`)
 - [ ] Hand-off note written from `docs/handoff/TEMPLATE.md`
-- [ ] `docs/README.md` status updated; both people signed off
+- [ ] `docs/README.md` status updated; owner and reviewer have both signed off

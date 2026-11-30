@@ -1,0 +1,6 @@
+# Both team members own the whole repository, so every pull request is reviewed by the other
+# person (GitHub does not let an author approve their own PR).
+# Work is split by phase, not by area: see "Phase ownership" in CONTRIBUTING.md.
+# GitHub enforces this only if branch protection has "Require review from Code Owners" enabled.
+
+* @pragatheeshjp @Gokuleshwaran

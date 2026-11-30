@@ -58,6 +58,8 @@ IP-only identity has known limitations:
 
 These are unresolved design topics, not permission to add a hidden machine UUID. See `.claude/OPEN_DECISIONS.md`. Ask the user to decide scope and behavior before implementing any resolution.
 
+**Approved for release 1 (2026-11-30):** one organization/network with a globally unique IP key; the agent reports one primary IPv4 from the default-route interface (IPv6 deferred); a new IP creates a new machine row with audit while old rows and history are kept; a different agent claiming an active IP is rejected and flagged; admin login via Supabase Auth and enrollment by one-time expiring tokens, no multi-tenancy. Details and the remaining open items are in `.claude/OPEN_DECISIONS.md` (items 17-21).
+
 ## 5. Agent identity and authentication distinction
 
 A separate `agent_id` may identify an agent installation/credential for authentication, lifecycle management, and audit. It is **not** the machine primary key and must not be used as a substitute machine identity.
