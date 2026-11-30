@@ -29,8 +29,8 @@ Test totals: 19 tests passed across 7 packages (shared-types 1, api-contracts 1,
 | P0-TC07 | Pass | typecheck, lint, test all exit 0 |
 | P0-TC08 | Pass | With a temporary failing test: `pnpm gate` exit 1 (`AssertionError: expected 1 to be 2`). After removing it: exit 0. |
 | P0-TC09 | Pass | Every package reports at least one passing test (counts above) |
-| P0-TC10 | **Not run** | No GitHub remote yet. Workflow written at `.github/workflows/ci.yml`; not executed. |
-| P0-TC11 | **Not run** | Needs TC10 first |
+| P0-TC10 | **Partial** | Repo: `github.com/Gokuleshwaran/system-monitoring`. The CI run for the push of commit `f71d86d` ("first commit") to `main` succeeded (reported by the team; run URL not recorded). Still to show: a run triggered by a pull request. |
+| P0-TC11 | **Not run** | Needs a pull request with a deliberately failing test; CI must fail, then pass after the revert. |
 | P0-TC12 | **Not run** | Docker daemon not running (`docker info` fails to connect to the engine). Supabase CLI 3.4.0 is installed and `supabase init` was run. |
 | P0-TC13 | **Not run** | Needs TC12. Empty baseline migration `supabase/migrations/20261130000000_baseline.sql` exists but was never applied. |
 | P0-TC14 | Pass | same suite (no supabase dependency, service-role key, or `@supabase/` import in apps/web or apps/agent) |
@@ -52,5 +52,5 @@ Test totals: 19 tests passed across 7 packages (shared-types 1, api-contracts 1,
 ## To finish Phase 0
 
 - Start Docker Desktop, then run `pnpm db:start` and `pnpm db:reset` (TC12, TC13).
-- Provide a GitHub remote, push, and open a pull request to run CI; then repeat with a deliberately failing test (TC10, TC11).
+- Open a pull request to confirm CI runs on PRs (TC10), then add a deliberately failing test and confirm CI fails, then revert (TC11).
 - Review and sign off (TC19).

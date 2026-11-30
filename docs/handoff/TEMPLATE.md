@@ -3,11 +3,13 @@
 Copy this file to `docs/handoff/phase-N.md` when a phase is finished.
 
 - **Date:**
-- **Backend owner / Frontend owner:**
+- **Phase owner:**
+- **Reviewer:**
+- **Next phase owner:**
 - **Branches / PRs merged:**
 
 ## What was built
-<!-- Components and behavior added, by track (BE / FE / Contract). -->
+<!-- Components and behavior added (database, API, agent, dashboard). -->
 
 ## How to run it
 <!-- Commands and environment needed, from a clean clone. -->
@@ -20,12 +22,12 @@ Copy this file to `docs/handoff/phase-N.md` when a phase is finished.
 ## Decisions made
 <!-- Decision letters from OPEN_DECISIONS.md resolved, and where they are recorded. -->
 
-## Contracts the next phase depends on
-<!-- Endpoints, schemas, tables, events that other people build on. -->
+## Interfaces the next phase depends on
+<!-- Endpoints, schemas, tables, events, shared types that the next owner builds on. -->
 
 ## Known gaps and risks
 <!-- What is incomplete, deferred, or fragile. -->
 
 ## Sign-off
-- [ ] Backend owner
-- [ ] Frontend owner
+- [ ] Phase owner
+- [ ] Reviewer

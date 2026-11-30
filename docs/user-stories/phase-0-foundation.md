@@ -8,7 +8,6 @@
 
 ### P0-US01: Repository and workspace
 
-**Track:** [Shared]
 
 As a **Developer**, I want a pnpm workspace with `apps/web`, `apps/api`, `apps/agent` and `packages/shared-types`, `validation`, `api-contracts`, so that code is organized per the agreed architecture.
 
@@ -20,7 +19,6 @@ Acceptance criteria:
 
 ### P0-US02: One-command quality gate
 
-**Track:** [Shared]
 
 As a **Developer**, I want one command that typechecks, lints and tests every package, so that I can verify a phase quickly.
 
@@ -30,7 +28,6 @@ Acceptance criteria:
 
 ### P0-US03: Continuous integration
 
-**Track:** [Shared]
 
 As a **Developer**, I want CI to run the quality gate on every pull request, so that broken code is caught before merge.
 
@@ -40,7 +37,6 @@ Acceptance criteria:
 
 ### P0-US04: Local database environment
 
-**Track:** [Shared]
 
 As a **Developer**, I want a local Supabase instance started with one command, so that I can run migrations and integration tests without cloud resources.
 
@@ -51,7 +47,6 @@ Acceptance criteria:
 
 ### P0-US05: Secrets and configuration hygiene
 
-**Track:** [Shared]
 
 As a **Developer**, I want environment configuration separated from code, so that secrets never reach source control or logs.
 
@@ -62,7 +57,6 @@ Acceptance criteria:
 
 ### P0-US06: Documentation scaffold
 
-**Track:** [Shared]
 
 As a **Developer**, I want phase docs, test plans and reports in a fixed structure, so that sign-off evidence is traceable.
 
