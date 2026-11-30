@@ -1,0 +1,12 @@
+{
+  "name": "@monitor/phase-0-tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "echo \"no build for test package\""
+  }
+}
